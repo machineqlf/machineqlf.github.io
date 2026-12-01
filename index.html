@@ -73,6 +73,35 @@ a.btn.big .arrow{color:#fff;text-shadow:0 2px 0 var(--ink)}
   background:linear-gradient(180deg,#FFE3B5 0%,#FE8D55 45%,#F44EA3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 0 var(--ink))}
 .cta-s{font-size:.85rem;color:#E5DDFF;margin-top:6px}
+
+/* ===== horaires des lives ===== */
+.sched{width:100%;margin-top:6px}
+button.btn{font:inherit;cursor:pointer;text-align:left;position:relative;display:flex;align-items:center;gap:14px;width:100%;color:#fff;
+  border-radius:18px;padding:18px;border:3px solid var(--ink);background:var(--sunset);
+  box-shadow:0 6px 0 var(--ink),0 0 30px rgba(244,78,163,.45);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+button.btn:hover,button.btn:focus-visible{transform:translateY(-3px);box-shadow:0 9px 0 var(--ink),0 0 34px rgba(244,78,163,.6)}
+button.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+button.btn:focus-visible{outline:3px solid #FFAD36;outline-offset:3px}
+button.btn .name{font-size:1.75rem;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+button.btn .sub{color:#fff;font-weight:700;text-shadow:0 1px 0 var(--ink)}
+.i-cal{background:#FFE3B5;font-size:1.55rem}
+.chev{flex:none;font-family:"Bowlby One";font-size:1.1rem;color:#fff;text-shadow:0 2px 0 var(--ink);transition:transform .35s var(--ease)}
+button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.cal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.cal.open{grid-template-rows:1fr}
+.cal>div{overflow:hidden}
+.cal-in{margin-top:12px;padding:14px;border-radius:18px;border:3px solid var(--ink);background:rgba(15,12,26,.88);box-shadow:0 0 24px rgba(244,78,163,.3);display:flex;flex-direction:column;gap:8px}
+.cal-h{font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;color:#FFB2C6;margin:4px 2px 0}
+.day{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(45,43,79,.6);border:2px solid transparent}
+.day .d{flex:1;font-family:"Big Shoulders","Josefin",sans-serif;font-weight:900;text-transform:uppercase;font-size:1.3rem;letter-spacing:.03em}
+.day .slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.slot{font-weight:700;font-size:.85rem;padding:5px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.slot.fix{background:var(--sunset);color:#fff;text-shadow:0 1px 0 var(--ink)}
+.slot.bonus{background:transparent;border:2px dashed #CCC2F5;color:#E5DDFF}
+.day.today{border-color:#FFAD36;background:rgba(244,78,163,.22);box-shadow:0 0 18px rgba(255,173,54,.35)}
+.day .tag{display:none;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#200031;background:#FFAD36;border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:3px}
+.day.today .tag{display:inline-block}
+.cal-note{font-size:.78rem;color:#CCC2F5;text-align:center;margin-top:4px;line-height:1.4}
 footer{margin-top:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#CCC2F5;text-align:center;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -84,6 +113,24 @@ footer{margin-top:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppe
   <div class="avatar"><img src="avatar.jpg" alt="Avatar de MachineQLF" width="128" height="128"></div>
   <img class="logo" src="logo.png" alt="MachineQLF" width="330" height="111">
   <p class="kicker">Live <b>GTA 6</b> · Gaming · Bonne humeur</p>
+
+  <div class="sched">
+    <button class="btn" id="calBtn" aria-expanded="false" aria-controls="cal">
+      <span class="ico i-cal" aria-hidden="true">⏰</span>
+      <span class="txt"><span class="name">Horaires des lives</span><span class="sub" id="nextLive"><span class="dot"></span>Live GTA 6 chaque semaine</span></span>
+      <span class="chev" aria-hidden="true">▼</span>
+    </button>
+    <div class="cal" id="cal"><div>
+      <div class="cal-in">
+        <p class="cal-h">🔴 Planning de la semaine</p>
+        <div class="day" data-d="3"><span class="d">Mercredi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">21h</span></span></div>
+        <div class="day" data-d="5"><span class="d">Vendredi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">21h</span></span></div>
+        <div class="day" data-d="6"><span class="d">Samedi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot bonus">Après-midi 🎁</span><span class="slot fix">21h</span></span></div>
+        <div class="day" data-d="0"><span class="d">Dimanche<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot bonus">Après-midi 🎁</span><span class="slot bonus">Soir 🎁</span></span></div>
+        <p class="cal-note">🎁 = live bonus, selon l'humeur du jour 😎<br>Heure de Paris<br><span style="white-space:nowrap">Abonne-toi sur Twitch pour être notifié 🔔</span></p>
+      </div>
+    </div></div>
+  </div>
 
   <div class="live">
     <a class="btn big" href="https://www.twitch.tv/machineqlf" target="_blank" rel="noopener">
@@ -122,5 +169,22 @@ footer{margin-top:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppe
 
   <footer>© MachineQLF</footer>
 </main>
+<script>
+(function(){
+  var btn=document.getElementById('calBtn'),cal=document.getElementById('cal');
+  btn.addEventListener('click',function(){var o=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',o);cal.classList.toggle('open',o);});
+  // jour et heure à Paris
+  var d,h;
+  try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};p.forEach(function(x){if(x.type==='weekday')d=wd[x.value];if(x.type==='hour')h=+x.value%24;});
+  }catch(e){var n=new Date();d=n.getDay();h=n.getHours();}
+  document.querySelectorAll('.day').forEach(function(el){if(+el.dataset.d===d)el.classList.add('today');});
+  var fixes=[3,5,6],noms=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],txt;
+  if(fixes.indexOf(d)>-1&&h<21)txt='Prochain live : ce soir 21h 🔥';
+  else if(fixes.indexOf(d)>-1&&h>=21)txt='Live ce soir dès 21h 🔴 rejoins-moi !';
+  else{for(var i=1;i<=7;i++){var j=(d+i)%7;if(fixes.indexOf(j)>-1){txt='Prochain live : '+(i===1?'demain':noms[j].toLowerCase())+' 21h';break;}}}
+  document.getElementById('nextLive').innerHTML='<span class="dot"></span>'+txt;
+})();
+</script>
 </body>
 </html>
