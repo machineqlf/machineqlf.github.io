@@ -123,10 +123,10 @@ footer{margin-top:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppe
     <div class="cal" id="cal"><div>
       <div class="cal-in">
         <p class="cal-h">🔴 Planning de la semaine</p>
-        <div class="day" data-d="3"><span class="d">Mercredi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">14h – 18h</span></span></div>
-        <div class="day" data-d="5"><span class="d">Vendredi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">14h – 18h</span></span></div>
-        <div class="day" data-d="6"><span class="d">Samedi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">14h – 18h</span></span></div>
-        <div class="day" data-d="0"><span class="d">Dimanche<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot bonus">14h – 18h 🎁</span></span></div>
+        <div class="day" data-d="3"><span class="d">Mercredi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">14h – 17h</span></span></div>
+        <div class="day" data-d="5"><span class="d">Vendredi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">14h – 17h</span></span></div>
+        <div class="day" data-d="6"><span class="d">Samedi<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot fix">14h – 17h</span></span></div>
+        <div class="day" data-d="0"><span class="d">Dimanche<span class="tag">Aujourd'hui</span></span><span class="slots"><span class="slot bonus">14h – 17h 🎁</span></span></div>
         <p class="cal-note">🎁 = live bonus, selon l'humeur du jour 😎<br>Heure de Paris<br><span style="white-space:nowrap">Abonne-toi sur Twitch pour être notifié 🔔</span></p>
       </div>
     </div></div>
@@ -181,7 +181,7 @@ footer{margin-top:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppe
   document.querySelectorAll('.day').forEach(function(el){if(+el.dataset.d===d)el.classList.add('today');});
   var fixes=[3,5,6],noms=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],txt;
   if(fixes.indexOf(d)>-1&&h<14)txt='Prochain live : aujourd\'hui 14h 🔥';
-  else if(fixes.indexOf(d)>-1&&h<18)txt='En live jusqu\'à 18h 🔴 rejoins-moi !';
+  else if(fixes.indexOf(d)>-1&&h<17)txt='En live jusqu\'à 17h 🔴 rejoins-moi !';
   else{for(var i=1;i<=7;i++){var j=(d+i)%7;if(fixes.indexOf(j)>-1){txt='Prochain live : '+(i===1?'demain':noms[j].toLowerCase())+' 14h';break;}}}
   document.getElementById('nextLive').innerHTML='<span class="dot"></span>'+txt;
 })();
